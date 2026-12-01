@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(python3:*)",
-      "Bash(cd *)"
+      "Bash(cd *)",
+      "Bash(/opt/anaconda3/envs/data_analysis/bin/python *)",
+      "Bash(Rscript *)"
     ]
   }
 }

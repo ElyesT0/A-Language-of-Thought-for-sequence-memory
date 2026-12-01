@@ -4147,18 +4147,16 @@ def point_dist(x,y):
     '''
     x=x+1
     y=y+1
-    a=max(x,y)
-    b=min(x,y)
-    if abs(x-y)>3:
-        return a-6+b
+    d=y-x
+    if abs(d)>3:
+        return d-6 if d>0 else d+6
     else:
-        return y-x
+        return d
     
 
 
 #Il faut que l'array commence à zéro pour éliminer l'effet de rotation
 def array_point_dist(arr):
-    #FIXME DOESN'T WORK AS INTENDED
     """Return an array of Euclidian distance between points of a sequence two by two (unit of distance is a point on the figure).
     It considers the set of tokens as they first appeared.
 
@@ -4172,10 +4170,9 @@ def array_point_dist(arr):
     new_arr=[]
     for num in arr:
         new_arr.append(mapping[num-arr[0]+6])
-    transformed_arr = [1 if x == 5 else (2 if x == 4 else x) for x in new_arr]
-            
+
     dists=[]
-    set_arr=pd.unique(transformed_arr)
+    set_arr=pd.unique(np.array(new_arr))
     for i in range(len(set_arr)-1):
         dists.append(point_dist(set_arr[i],set_arr[i+1]))
     return dists
